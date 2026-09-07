@@ -131,7 +131,9 @@ function sendRemote(entry: LogEntry): void {
 		body: JSON.stringify(entry),
 		signal: AbortSignal.timeout(5000),
 	}).catch((error) => {
-		console.error(`${COLORS.dim}Failed to ship log entry to ${config.endpoint}: ${error instanceof Error ? error.message : String(error)}${COLORS.reset}`);
+		console.error(
+			`${COLORS.dim}Failed to ship log entry to ${config.endpoint}: ${error instanceof Error ? error.message : String(error)}${COLORS.reset}`,
+		);
 	});
 }
 
@@ -176,7 +178,6 @@ export const logger = {
  * @example
  * const log = createLogger("syncBasket");
  * log.info("Starting sync", { userId: "123" });
- * // Output includes: { module: "syncBasket", userId: "123" }
  */
 export function createLogger(module: string) {
 	const addModule = (context?: LogContext): LogContext => ({
