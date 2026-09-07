@@ -1,0 +1,19 @@
+{
+	"name": "@kithamm/logger",
+	"version": "0.1.0",
+	"description": "Portable structured logger with optional remote shipping to a kmt_eco-compatible log receiver.",
+	"main": "./index.ts",
+	"types": "./index.ts",
+	"files": ["dist", "README.md"],
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json"
+	},
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com",
+		"main": "./dist/index.js",
+		"types": "./dist/index.d.ts"
+	},
+	"devDependencies": {
+		"typescript": "^5"
+	}
+}
