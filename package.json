@@ -1,6 +1,7 @@
 {
 	"name": "@kithamm/logger",
-	"version": "0.1.1",
+	"version": "0.1.2",
+	"private": true,
 	"description": "Portable structured logger with optional remote shipping to a kmt_eco-compatible log receiver.",
 	"main": "./index.ts",
 	"types": "./index.ts",
@@ -9,12 +10,8 @@
 		"README.md"
 	],
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json"
-	},
-	"publishConfig": {
-		"registry": "https://npm.pkg.github.com",
-		"main": "./dist/index.js",
-		"types": "./dist/index.d.ts"
+		"build": "tsc -p tsconfig.build.json",
+		"release": "npm run build && node scripts/prepare-dist-manifest.mjs && npm publish ./dist"
 	},
 	"devDependencies": {
 		"typescript": "^5"
