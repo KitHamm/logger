@@ -14,6 +14,7 @@
 		"release": "npm run build && node scripts/prepare-dist-manifest.mjs && npm publish ./dist"
 	},
 	"devDependencies": {
+		"@types/node": "^25.9.9",
 		"typescript": "^5"
 	}
 }
