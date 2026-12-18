@@ -5,16 +5,20 @@
 	"description": "Portable structured logger with optional remote shipping to a kmt_eco-compatible log receiver.",
 	"main": "./index.ts",
 	"types": "./index.ts",
-	"files": [
-		"dist",
-		"README.md"
-	],
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json",
-		"release": "npm run build && node scripts/prepare-dist-manifest.mjs && npm publish ./dist"
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit"
 	},
 	"devDependencies": {
 		"@types/node": "^25.9.9",
-		"typescript": "^5"
+		"typescript": "^5",
+		"vitest": "^5.1.2"
+	},
+	"license": "MIT",
+	"author": "Kit Hamm",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/KitHamm/logger.git"
 	}
 }
